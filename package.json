@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "winston": "^3.19.0",
+    "winston-syslog": "^2.7.1"
+  }
+}
