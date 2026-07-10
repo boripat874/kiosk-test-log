@@ -120,9 +120,10 @@ const logger = winston.createLogger({
     transports: [
         new winston.transports.Syslog({
             // host: '10.10.26.14',
-            host: '127.0.0.1',
+            // host: '127.0.0.1',
+            host: '10.10.46.4',
             port: 517,
-            protocol: 'udp4',
+            protocol: 'udp',
             app_name: 'Kiosk_WIFI',
             facility: 'local0',
             format: winston.format.combine(cefFormatter) 
@@ -136,21 +137,21 @@ const logger = winston.createLogger({
 // สร้างฟังก์ชันสุ่ม Event ID สั้นๆ
 const generateEventId = () => 'UID-' + Math.floor(Math.random() * 1000000);
 
-logger.warning('User Register Kiosk WIFI', {
-    vendor: 'Smart Automation',
-    product: 'Kiosk WIFI',
-    eventId: generateEventId(),
-    eventName: 'User Register Kiosk WIFI',
-    severity: '7',
-    src: currentIP,
-    suser: 'user',
-    userName: 'zoo266220001',
-    IDcard: "1548965325698",
-    Passport: ' ',
-    NameAndSurname: 'นิรมัท ปานประกอบ',
-    Phone: '0856231478',
-    msg: 'Registration successful.'
-});
+// logger.warning('User Register Kiosk WIFI', {
+//     vendor: 'Smart Automation',
+//     product: 'Kiosk WIFI',
+//     eventId: generateEventId(),
+//     eventName: 'User Register Kiosk WIFI',
+//     severity: '7',
+//     src: currentIP,
+//     suser: 'user',
+//     userName: 'zoo266220001',
+//     IDcard: "1548965325698",
+//     Passport: ' ',
+//     NameAndSurname: 'นิรมัท ปานประกอบ',
+//     Phone: '0856231478',
+//     msg: 'Registration successful.'
+// });
 
 server.on('error', (err) => {
   console.log(`Server error:\n${err.stack}`);
