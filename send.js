@@ -116,8 +116,8 @@ const logger = winston.createLogger({
     levels: winston.config.syslog.levels, // เพิ่มส่วนนี้เพื่อให้รู้จักระดับ syslog
     transports: [
         new winston.transports.Syslog({
-            // host: '10.10.26.15',
-            host: '127.0.0.1',
+            host: '10.10.26.15',
+            // host: '127.0.0.1',
             port: 517,
             protocol: 'udp4',
             app_name: 'Kiosk_WIFI',
