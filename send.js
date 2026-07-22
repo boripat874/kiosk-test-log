@@ -89,10 +89,11 @@ const cefFormatter = winston.format.printf((info) => {
     // จัดการ Header (ถ้าใน ext ไม่มี ให้ใช้ค่า default)
     const vendor = ext.vendor || 'DITTO';
     const product = ext.product || 'Kiosk WIFI';
-    const version = ext.version || 'V1.0.0';
+    const version = ext.version || 'V1.0';
     const eventId = ext.eventId || '100';
-    const eventName = ext.eventName || message || 'General Event';
-    const severity = ext.severity || '7';
+    const eventName = ext.eventName || 'Registration successful.';
+    // const eventName = ext.eventName || message || 'General Event';
+    const severity = ext.severity || '3';
 
     // ลบ Header keys ออกจาก ext เพื่อเหลือไว้แต่ Extension จริงๆ
     ['vendor', 'product', 'version', 'severity'].forEach(k => delete ext[k]);
@@ -108,7 +109,7 @@ const cefFormatter = winston.format.printf((info) => {
         .map(([k, v]) => `${k}=${escapeCEF(v)}`)
         .join(' ');
 
-    return `CEF:0|${vendor}|${product}|${version}|${extString}`;
+    return `CEF:0|${vendor}|${product}|${version}|${eventId}|${eventName}|${severity}|${extString}`;
 });
 
 //ตั้งค่า Logger
@@ -116,8 +117,8 @@ const logger = winston.createLogger({
     levels: winston.config.syslog.levels, // เพิ่มส่วนนี้เพื่อให้รู้จักระดับ syslog
     transports: [
         new winston.transports.Syslog({
-            host: '10.10.26.15',
-            // host: '127.0.0.1',
+            // host: '10.10.26.15',
+            host: '127.0.0.1',
             port: 517,
             protocol: 'udp4',
             app_name: 'Kiosk_WIFI',
@@ -134,7 +135,7 @@ const logger = winston.createLogger({
 let logCount = 0;
 
 // สร้างฟังก์ชันสุ่ม Event ID สั้นๆ
-const generateEventId = () => 'UID-' + Math.floor(Math.random() * 1000000);
+// const generateEventId = () => 'UID-' + Math.floor(Math.random() * 1000000);
 
 // สร้างฟังก์ชันสำหรับส่ง Log
 function sendRegistrationLog() {
@@ -144,7 +145,7 @@ function sendRegistrationLog() {
     logger.warning('User Register Kiosk WIFI', {
         vendor: 'DITTO',
         product: 'Kiosk WIFI',
-        // eventId: generateEventId(), // สุ่ม ID ใหม่ทุกครั้งที่ส่ง
+        // eventId: 100, // สุ่ม ID ใหม่ทุกครั้งที่ส่ง
         // eventName: 'User Register Kiosk WIFI',
         // severity: '7',
         src: currentIP, // ดึง IP ล่าสุด
@@ -154,7 +155,7 @@ function sendRegistrationLog() {
         // Passport: ' ',
         // NameAndSurname: 'นิรมัท ปานประกอบ',
         // Phone: '0856231478',
-        msg: 'Registration successful.'
+        // msg: 'Registration successful.'
     });
 
     // แสดงผลใน Console เพื่อให้คุณตรวจสอบได้

@@ -1,0 +1,30 @@
+# ดู log แบบ Real-time
+sudo tail -f /var/log/postgresql/postgresql-16-main.log
+
+
+# เปิดไฟล์ postgresql.conf สำหรับ PostgreSQL 16 บน Ubuntu/Debian ไฟล์ตั้งค่ามักจะอยู่ที่พาธนี้
+sudo nano /etc/postgresql/16/main/postgresql.conf
+
+# หลังจากเซฟไฟล์แล้ว ไม่จำเป็นต้องหยุดการทำงานของ Database แค่สั่ง Reload
+sudo systemctl reload postgresql
+
+
+================================================================================================
+# เก็บประวัติเมื่อมีการเชื่อมต่อสำเร็จ (บอก User, Database และ IP)
+log_connections = on
+
+# เก็บประวัติเมื่อตัดการเชื่อมต่อ (จะช่วยบอกว่าเชื่อมต่อค้างไว้นานแค่ไหน)
+log_disconnections = on
+
+# เก็บเฉพาะคำสั่งที่มีการปรับปรุงข้อมูล (INSERT, UPDATE, DELETE)
+log_statement = 'mod'
+
+# เก็บเฉพาะคำสั่งจัดการโครงสร้าง เช่น CREATE, DROP, ALTER (แนะนำอันนี้หากต้องการดูแค่เรื่อง Database/Table)
+log_statement = 'ddl'
+
+# เก็บคำสั่ง DDL ด้านบนทั้งหมด และรวมถึง การแก้ไขข้อมูลภายในด้วย (INSERT, UPDATE, DELETE)
+log_statement = 'mod'
+
+# เก็บทุกคำสั่งที่ยิงเข้ามา (รวมถึง SELECT ซึ่งจะทำให้ไฟล์ Log โตไวมาก ไม่แนะนำบน Production)
+log_statement = 'all'
+================================================================================================
