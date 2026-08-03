@@ -91,7 +91,7 @@ const cefFormatter = winston.format.printf((info) => {
     const product = ext.product || 'Kiosk WIFI';
     const version = ext.version || 'V1.0';
     const eventId = ext.eventId || '100';
-    const eventName = ext.eventName || 'Registration successful.';
+    const eventName = ext.eventName || '-';
     // const eventName = ext.eventName || message || 'General Event';
     const severity = ext.severity || '3';
 
@@ -138,14 +138,14 @@ let logCount = 1;
 // const generateEventId = () => 'UID-' + Math.floor(Math.random() * 1000000);
 
 // สร้างฟังก์ชันสำหรับส่ง Log
-function sendRegistrationLog(title,eventId,payload = {}) {
-
+function sendRegistrationLog(title,eventId,severity,payload = {}) {
 
     logger.warning(title, {
         vendor: 'DITTO',
         product: 'Kiosk WIFI',
-        eventId: eventId, // ใช้ eventId จาก parameter ที่ส่งเข้ามา
         eventName: title,
+        severity: severity,
+        eventId: eventId, // ใช้ eventId จาก parameter ที่ส่งเข้ามา
         src: currentIP,   // ดึง IP ล่าสุด
         ...payload        // นำ property ทั้งหมดใน payload มากระจายใส่ใน object นี้
     });
@@ -158,13 +158,13 @@ function sendRegistrationLog(title,eventId,payload = {}) {
 }
 
 // 1. ส่ง Log ครั้งแรกทันที
-sendRegistrationLog("User Register Kiosk WIFI",101,{
+sendRegistrationLog("User Register Kiosk WIFI",101,3,{
     userName: 'zoo266220001'
 });
 
 // 2. ตั้งเวลาส่งซ้ำทุกๆ 10 วินาที (10,000 มิลลิวินาที)
 setInterval(() => {
-    sendRegistrationLog("User Register Kiosk WIFI",101,{
+    sendRegistrationLog("User Register Kiosk WIFI",101,3,{
         userName: `zoo26622000${logCount}`
     });
 }, 300000);
