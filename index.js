@@ -121,8 +121,8 @@ const logger = winston.createLogger({
         new winston.transports.Syslog({
             // host: '10.10.26.14',
             // host: '127.0.0.1',
-            host: '10.10.46.4',
-            port: 517,
+            // host: '10.10.46.4',
+            port: 518,
             protocol: 'udp',
             app_name: 'Kiosk_WIFI',
             facility: 'local0',
@@ -186,5 +186,5 @@ server.on('listening', () => {
   console.log(`✅ Smart_dev Syslog Receiver (CEF Parser) รอรับข้อมูลที่พอร์ต ${address.port}...`);
 });
 
-// เปิดรับที่พอร์ต 514 (อาจต้องใช้สิทธิ์ Admin/Root บนบาง OS) หรือเปลี่ยนเป็นพอร์ตอื่นชั่วคราวเช่น 1514
-server.bind(517);
+// เปิดรับที่พอร์ต 518 (อาจต้องใช้สิทธิ์ Admin/Root บนบาง OS) หรือเปลี่ยนเป็นพอร์ตอื่นชั่วคราวเช่น 1514
+server.bind(518);

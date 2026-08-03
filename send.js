@@ -117,8 +117,8 @@ const logger = winston.createLogger({
     levels: winston.config.syslog.levels, // เพิ่มส่วนนี้เพื่อให้รู้จักระดับ syslog
     transports: [
         new winston.transports.Syslog({
-            host: '10.10.26.15',
-            // host: '127.0.0.1',
+            // host: '10.10.26.15',
+            host: '127.0.0.1',
             port: 518,
             protocol: 'udp4',
             app_name: 'Kiosk_WIFI',
@@ -132,38 +132,39 @@ const logger = winston.createLogger({
 });
 
 // 1. เพิ่มตัวแปรสำหรับนับจำนวน
-let logCount = 0;
+let logCount = 1;
 
 // สร้างฟังก์ชันสุ่ม Event ID สั้นๆ
 // const generateEventId = () => 'UID-' + Math.floor(Math.random() * 1000000);
 
 // สร้างฟังก์ชันสำหรับส่ง Log
-function sendRegistrationLog() {
+function sendRegistrationLog(title,eventId,payload = {}) {
 
-    logCount++; // เพิ่มค่าทุกครั้งที่ฟังก์ชันทำงาน
 
-    logger.warning('User Register Kiosk WIFI', {
+    logger.warning(title, {
         vendor: 'DITTO',
         product: 'Kiosk WIFI',
-        // eventId: 100, // สุ่ม ID ใหม่ทุกครั้งที่ส่ง
-        // eventName: 'User Register Kiosk WIFI',
-        // severity: '7',
-        src: currentIP, // ดึง IP ล่าสุด
-        // suser: 'user',
-        userName: 'zoo266220001',
-        // IDcard: "1548965325698",
-        // Passport: ' ',
-        // NameAndSurname: 'นิรมัท ปานประกอบ',
-        // Phone: '0856231478',
-        // msg: 'Registration successful.'
+        eventId: eventId, // ใช้ eventId จาก parameter ที่ส่งเข้ามา
+        eventName: title,
+        src: currentIP,   // ดึง IP ล่าสุด
+        ...payload        // นำ property ทั้งหมดใน payload มากระจายใส่ใน object นี้
     });
 
     // แสดงผลใน Console เพื่อให้คุณตรวจสอบได้
-    console.log(`[${new Date().toLocaleTimeString()}] Sent log count: ${logCount}`);
+    console.log(`[${new Date().toLocaleTimeString()}] Sent log count: ${logCount}`)
+
+    logCount++; // เพิ่มค่าทุกครั้งที่ฟังก์ชันทำงาน
+
 }
 
 // 1. ส่ง Log ครั้งแรกทันที
-sendRegistrationLog();
+sendRegistrationLog("User Register Kiosk WIFI",101,{
+    userName: 'zoo266220001'
+});
 
 // 2. ตั้งเวลาส่งซ้ำทุกๆ 10 วินาที (10,000 มิลลิวินาที)
-setInterval(sendRegistrationLog, 60000);
+setInterval(() => {
+    sendRegistrationLog("User Register Kiosk WIFI",101,{
+        userName: `zoo26622000${logCount}`
+    });
+}, 60000);
